@@ -76,7 +76,15 @@ public CompletableFuture<Page<BookDTO>> getAllBooks(@PageableDefault(size = 5, s
             .map(this::convertToDTO)
             .orElseThrow(() -> new RuntimeException("Book not found for this id"));
 }
+    @GetMapping("/explicit/{id}")
+   public String getBookExplicit(@PathVariable Long id) {
+        BookDTO bookDTO = bookService.getBookById(id)
+        .map(this::convertToDTO)
+        .orElseThrow(() -> new RuntimeException("Book not found"));
 
+    // Explicit serialization
+    return SerializationUtil.serialize(bookDTO);
+            }
     @PostMapping
     public BookDTO createBook(@Valid @RequestBody BookDTO bookDTO) {
         logger.info("Creating book with title: {}", bookDTO.getTitle());
